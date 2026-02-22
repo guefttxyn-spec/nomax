@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>NOmax</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="pg-auth" class="page center">
+ <div class="card acard">
+  <h1 class="brand">NOmax</h1>
+  <p class="sub">Private Messenger</p>
+  <input id="au" placeholder="username" autocomplete="username">
+  <input id="ap" type="password" placeholder="password">
+  <div id="ae" class="err"></div>
+  <div class="row g8">
+   <button class="btn ac" id="b-login">Sign In</button>
+   <button class="btn gh" id="b-reg">Register</button>
+  </div>
+ </div>
+</div>
+
+<!-- APP -->
+<div id="pg-app" class="page" style="display:none">
+<div class="shell">
+
+ <aside id="sb" class="sb">
+  <div class="sb-top">
+   <span class="brand-s">NOmax</span>
+   <button class="ib" id="b-set" title="Settings">&#9881;</button>
+   <button class="ib sb-x" id="sb-x">&times;</button>
+  </div>
+  <div class="sb-search">
+   <input id="si" placeholder="Search user ID..." autocomplete="off">
+   <div id="sr" class="sr"></div>
+  </div>
+  <div class="sb-lbl">RECENT</div>
+  <ul id="cl" class="cl"></ul>
+  <div class="sb-me" id="sb-me-btn">
+   <img id="my-av" class="av-s" src="" alt="">
+   <div class="sb-me-info">
+    <span id="my-un"></span>
+    <span id="my-bio" class="sb-me-bio"></span>
+   </div>
+  </div>
+ </aside>
+
+ <main class="main">
+  <div id="empty" class="center col">
+   <div style="font-size:56px;opacity:.3">&#128172;</div>
+   <p class="t2">Search a user ID to chat</p>
+  </div>
+
+  <div id="chat" style="display:none" class="chatwrap">
+   <div class="ct">
+    <button class="ib ham" id="b-ham">&#9776;</button>
+    <img id="p-av" class="av-s" src="" alt="">
+    <div class="ct-i">
+     <span id="p-name"></span>
+     <span id="p-st" class="p-st"></span>
+    </div>
+    <div class="ct-a">
+     <button class="ib" id="b-acall">&#128222;</button>
+     <button class="ib" id="b-vcall">&#128249;</button>
+    </div>
+   </div>
+   <div id="msgs" class="msgs"></div>
+   <div id="typ" class="typ"></div>
+   <div class="ibar">
+    <button class="ib" id="b-emo">&#128522;</button>
+    <button class="ib" id="b-att">&#128206;</button>
+    <input type="file" id="fi" accept="image/*" style="display:none">
+    <input id="mi" placeholder="Message..." autocomplete="off">
+    <button class="btn ac sendb" id="b-snd">&#10148;</button>
+   </div>
+   <div id="ebox" class="ebox" style="display:none"></div>
+  </div>
+ </main>
+</div>
+</div>
+
+<!-- SETTINGS / PROFILE VIEW -->
+<div id="md-set" class="overlay" style="display:none">
+ <div class="card mcard">
+  <h3>My Profile</h3>
+
+  <!-- Profile preview -->
+  <div class="prof-preview">
+   <img id="s-av" class="av-l" src="" alt="">
+   <div class="prof-info">
+    <div id="s-prev-name" class="prof-name"></div>
+    <div id="s-prev-user" class="prof-user"></div>
+    <div id="s-prev-bio" class="prof-bio"></div>
+   </div>
+  </div>
+
+  <hr class="sep">
+
+  <label>Avatar</label>
+  <div class="row g8 arow">
+   <button class="btn gh" id="s-av-btn">Choose from device</button>
+   <input type="file" id="s-av-fi" accept="image/*" style="display:none">
+  </div>
+
+  <label>Username (ID)</label>
+  <input id="su">
+  <label>Display name</label>
+  <input id="sd">
+  <label>Bio / Description</label>
+  <textarea id="sbio" rows="3" placeholder="Tell about yourself..."></textarea>
+  <label>Theme</label>
+  <select id="sth">
+   <option value="dark">Deep Black</option>
+   <option value="light">Pure White</option>
+  </select>
+  <div id="se" class="err"></div>
+  <div class="row g8 mt12">
+   <button class="btn ac" id="s-ok">Save</button>
+   <button class="btn gh" id="s-no">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<!-- CALL -->
+<div id="call-bg" class="overlay call-ov">
+ <div id="call-st" class="call-st">Calling...</div>
+ <div class="cvids">
+  <video id="vl" autoplay muted playsinline></video>
+  <video id="vr" autoplay playsinline></video>
+ </div>
+ <div class="row g8">
+  <button class="btn gh" id="b-cam">Camera On</button>
+  <button class="btn gh" id="b-scr">Share Screen</button>
+  <button class="btn dn" id="b-end">End</button>
+ </div>
+</div>
+
+<!-- INCOMING -->
+<div id="inc" class="inc-c">
+ <p id="inc-t"></p>
+ <div class="row g8">
+  <button class="btn gn" id="inc-y">Accept</button>
+  <button class="btn dn" id="inc-n">Reject</button>
+ </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
